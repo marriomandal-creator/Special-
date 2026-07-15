@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Proposal ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7,#ffd6e8);
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(10px);
+    padding:45px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    z-index:10;
+    animation:fadeIn 1.5s ease;
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:5rem;
+    color:#ff4f81;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    font-family:'Parisienne',cursive;
+    font-size:2rem;
+    color:#ff6b9d;
+    margin-bottom:25px;
+}
+
+.message{
+    font-size:1.15rem;
+    color:#555;
+    line-height:1.9;
+    margin-bottom:30px;
+}
+
+.question{
+    font-family:'Parisienne',cursive;
+    font-size:2.6rem;
+    color:#ff4f81;
+    margin-bottom:25px;
+}
+
+.btn{
+    border:none;
+    padding:14px 35px;
+    margin:10px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.yes{
+    background:#ff4f81;
+    color:white;
+    box-shadow:0 5px 20px rgba(255,79,129,0.4);
+}
+
+.yes:hover{
+    transform:scale(1.08);
+}
+
+.no{
+    background:#ececec;
+    color:#555;
+    /* Added transition to make the movement look smooth and fun */
+    transition: left 0.3s ease, top 0.3s ease, transform 0.3s;
+}
+
+.result{
+    margin-top:25px;
+    font-size:2.2rem;
+    color:#ff4f81;
+    font-family:'Parisienne',cursive;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff4f81;
+    animation:float 8s linear infinite;
+    z-index: 1; /* Hearts should float behind the card */
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 600px) {
+    .title { font-size: 3.5rem; }
+    .subtitle { font-size: 1.5rem; }
+    .question { font-size: 2rem; }
+    .card { padding: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="title">My Love ❤️</div>
+
+    <div class="subtitle">
+        A Little Message From My Heart
+    </div>
+
+    <div class="message">
+        Since the day you came into my life,
+        every moment has become more beautiful. ✨<br><br>
+
+        Your smile brightens my darkest days,
+        your presence brings peace to my heart,
+        and every memory with you becomes a treasure. ❤️<br><br>
+
+        I don't need a perfect world,
+        because with you, my world already feels perfect. 🌹
+    </div>
+
+    <div class="question">
+        Will You Be Mine Forever? 💍❤️
+    </div>
+
+    <button class="btn yes" onclick="acceptLove()">
+        Yes, I Will ❤️
+    </button>
+
+    <!-- Changed onmouseover to onclick -->
+    <button class="btn no" id="noBtn" onclick="runAway()">
+        No 😅
+    </button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function acceptLove(){
+    document.getElementById("result").innerHTML =
+    "🥰❤️ You Just Made Me The Happiest Person In The World ❤️🥰";
+}
+
+function runAway(){
+    let btn = document.getElementById("noBtn");
+
+    // Dynamic calculation so the button never goes out of screen
+    let maxX = window.innerWidth - btn.offsetWidth - 20;
+    let maxY = window.innerHeight - btn.offsetHeight - 20;
+
+    let x = Math.random() * maxX;
+    let y = Math.random() * maxY;
+
+    // Use position "fixed" to position relative to the viewport
+    btn.style.position = "fixed";
+    btn.style.left = Math.max(10, x) + "px";
+    btn.style.top = Math.max(10, y) + "px";
+    btn.style.zIndex = "999"; // ensures it stays on top of everything
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = ["❤️","💕","💖","💗","💘"][Math.floor(Math.random()*5)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+    heart.style.animationDuration = (5 + Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    }, 10000);
+}
+
+setInterval(createHeart, 250);
+
+</script>
+
+</body>
+</html>
